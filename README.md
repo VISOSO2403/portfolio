@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# visoso.dev — portfolio
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+> Bienvenido. Este es el portfolio personal de Oliver Dornelas (visoso.dev): un sitio estático, bilingüe (ES/EN), pensado como una declaración de oficio. Cero JS por defecto, tipografía con carácter, motion deliberado.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> Welcome. Personal portfolio of Oliver Dornelas (visoso.dev): a static, bilingual (ES/EN) site built as a statement of craft. Zero JS by default, opinionated typography, deliberate motion.
 
-## 🚀 Project Structure
+## Manifesto
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Concepts over code** — fundamentals first, framework second.
+- **Static-first** — Astro 5 estático puro, islands solo donde aportan.
+- **Tokens as truth** — Tailwind 4 `@theme` es la única fuente de verdad para color, tipografía, motion y spacing.
+- **Bilingual by design** — i18n nativa de Astro, ES default en `/`, EN en `/en`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Stack
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- **Astro 5** (static output, native i18n)
+- **Tailwind CSS 4** (`@theme`, sin `tailwind.config`)
+- **Motion** (vanilla, lazy-loaded per page)
+- **Preact** (islands cuando hagan falta)
+- **Geist Sans + Geist Mono Variable** (self-hosted via `@fontsource-variable`)
+- **Bun** como package manager
+- **Netlify** para deploy
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Commands
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Command         | Action                                    |
+| :-------------- | :---------------------------------------- |
+| `bun install`   | Install dependencies                      |
+| `bun dev`       | Start dev server at `localhost:4321`      |
+| `bun run build` | Build production site to `./dist/`        |
+| `bun preview`   | Preview production build locally          |
+| `bun astro ...` | Run Astro CLI (`astro check`, `add`, etc) |
 
-## 🧞 Commands
+## Deploy
 
-All commands are run from the root of the project, from a terminal:
+Deployed to Netlify on push to `main`. Preview deploys per PR.
+Production: <https://visosodev-portfolio.netlify.app/>
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## License
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT © Oliver Dornelas
