@@ -1,0 +1,21 @@
+---
+interface Props {
+  as?: string;
+  class?: string;
+  delay?: number;
+}
+const { as: Tag = "div", class: className = "", delay = 0 } = Astro.props;
+---
+
+<Tag
+  data-reveal
+  data-reveal-delay={delay}
+  class={`opacity-0 translate-y-3 will-change-transform motion-reduce:opacity-100 motion-reduce:translate-y-0 ${className}`}
+>
+  <slot />
+</Tag>
+
+<script>
+  import { revealOnView } from "../../lib/motion";
+  revealOnView("[data-reveal]");
+</script>

@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl, localizedPath } from "../../i18n/utils";
+import { locales } from "../../i18n/ui";
+
+const currentLang = getLangFromUrl(Astro.url);
+---
+
+<div class="flex items-center gap-1 font-mono text-xs uppercase tracking-mono">
+  {
+    locales.map((loc, i) => {
+      const active = loc === currentLang;
+      return (
+        <>
+          {i > 0 && <span class="text-gray-700" aria-hidden="true">/</span>}
+          <a
+            href={localizedPath(Astro.url, loc)}
+            class={`px-1 py-0.5 transition-colors duration-200 ${
+              active
+                ? "text-fg"
+                : "text-fg-muted hover:text-fg"
+            }`}
+            aria-current={active ? "true" : undefined}
+            lang={loc}
+          >
+            {loc.toUpperCase()}
+          </a>
+        </>
+      );
+    })
+  }
+</div>

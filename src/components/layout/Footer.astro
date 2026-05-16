@@ -1,0 +1,21 @@
+---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-border/60">
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col items-start gap-2 px-6 py-10 md:flex-row md:items-center md:justify-between"
+  >
+    <p class="font-mono text-xs text-fg-muted">
+      <span aria-hidden="true">{`© ${year} · catscript { } /`}</span>
+      <span class="sr-only">{`© ${year} catscript`}</span>
+    </p>
+    <p class="font-sans text-xs text-fg-muted max-w-sm md:text-right">
+      {t("footer.tagline")}
+    </p>
+  </div>
+</footer>

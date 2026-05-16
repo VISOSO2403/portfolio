@@ -1,0 +1,92 @@
+---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import LangSwitcher from "./LangSwitcher.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const nav = [
+  { href: "#proyectos", label: t("nav.projects") },
+  { href: "#ai-workflow", label: t("nav.workflow") },
+  { href: "#contacto", label: t("nav.contact") },
+];
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-border/60 bg-bg/80 backdrop-blur supports-[backdrop-filter]:bg-bg/60">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+    <a
+      href={`/${lang}/`}
+      class="font-display text-lg tracking-mono text-fg hover:text-white transition-colors"
+      aria-label="catscript home"
+    >
+      <span aria-hidden="true">{`{ } /`}</span>
+      <span class="sr-only">catscript</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+      <ul class="flex items-center gap-8 font-mono text-sm text-fg-muted">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="transition-colors duration-200 hover:text-fg focus-visible:text-fg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LangSwitcher />
+    </nav>
+
+    <!-- Mobile nav -->
+    <details class="md:hidden group relative">
+      <summary
+        class="list-none flex items-center justify-center w-10 h-10 cursor-pointer text-fg-muted hover:text-fg select-none [&::-webkit-details-marker]:hidden"
+        aria-label="Toggle menu"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </summary>
+
+      <div
+        class="absolute right-0 top-12 min-w-[200px] rounded-md border border-border bg-surface p-4 shadow-card-hover"
+      >
+        <ul class="flex flex-col gap-3 font-mono text-sm text-fg-muted">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="block py-1 hover:text-fg focus-visible:text-fg transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-4 border-t border-border pt-3">
+          <LangSwitcher />
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
