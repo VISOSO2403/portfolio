@@ -47,7 +47,12 @@ const decisions = caseStudy.decisions[lang];
     <StackTags items={project.stack} label={t("projects.stack")} />
   </header>
 
-  <ProjectMedia media={project.media} lang={lang} class="mt-10" />
+  {
+    /* No video or image yet: skip the media frame instead of a placeholder. */
+    (project.media.video || project.media.image) && (
+      <ProjectMedia media={project.media} lang={lang} class="mt-10" />
+    )
+  }
 
   <RevealOnView class="mt-12 max-w-3xl">
     <p class="text-lg leading-body text-fg-muted">{caseStudy.intro[lang]}</p>

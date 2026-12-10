@@ -263,11 +263,147 @@ export const projects: Project[] = [
     status: { es: "Producción", en: "Production" },
     note: { es: "Rebrandeado por NDA", en: "Rebranded under NDA" },
     media: {
-      // Planned assets: /projects/fleet-monitoring/mobile.webp (+ optional mobile.mp4 / mobile-poster.webp)
+      image: "/projects/fleet-monitoring/mobile.webp",
+      width: 1600,
+      height: 1000,
+      video: "/projects/fleet-monitoring/mobile.mp4",
+      poster: "/projects/fleet-monitoring/mobile-poster.webp",
       alt: {
-        es: "Pantallas de la app móvil de monitoreo de flotas",
-        en: "Fleet monitoring mobile app screens",
+        es: "Tres pantallas de la app móvil de monitoreo de flotas: mapa en vivo, detalle de unidad y lista de dispositivos en tema oscuro",
+        en: "Three fleet monitoring mobile app screens: live map, unit detail and device list in dark theme",
       },
+    },
+    caseStudy: {
+      slug: { es: "monitoreo-flotas-movil", en: "fleet-monitoring-mobile" },
+      intro: {
+        es: "Parte de la misma modernización de la plataforma de rastreo de una empresa mexicana de seguridad y logística, que llevaba más de 20 años sin una actualización integral. La app móvil lleva el monitoreo de la flota al teléfono: mapa en vivo, detalle de cada unidad, recorridos y alertas. La construí con React Native y Expo sobre la misma API REST en PHP que usa la versión web.",
+        en: "Part of the same modernization of the tracking platform of a Mexican security and logistics company, which had gone more than 20 years without a full overhaul. The mobile app brings fleet monitoring to the phone: live map, per-unit detail, trips and alerts. I built it with React Native and Expo on top of the same PHP REST API the web version uses.",
+      },
+      decisions: {
+        es: [
+          "App multiplataforma con React Native, Expo y TypeScript que comparte la API REST v1 en PHP con la versión web.",
+          "Mapa de flota en vivo con el estado de cada unidad y una hoja de detalle con accesos a historial, comandos y compartir ubicación.",
+          "Reproducción de recorridos con gráfica de velocidad y un resumen del viaje con su línea de tiempo de eventos.",
+          "Alertas filtradas por severidad y periodo, y un dashboard con el estado GPS de la flota.",
+          "Geocercas, marcadores y rutas disponibles también desde el teléfono.",
+          "Modos de consulta configurables (ahorro de batería, equilibrado, rendimiento) que ajustan la frecuencia de actualización en primer y segundo plano.",
+          "Tema claro, oscuro o del sistema.",
+        ],
+        en: [
+          "Cross-platform app with React Native, Expo and TypeScript that shares the PHP REST API v1 with the web version.",
+          "Live fleet map with each unit's status and a detail sheet with shortcuts to history, commands and location sharing.",
+          "Trip playback with a speed chart and a trip summary with its event timeline.",
+          "Alerts filtered by severity and time range, plus a dashboard with the fleet's GPS status.",
+          "Geofences, markers and routes also available from the phone.",
+          "Configurable refresh modes (battery saver, balanced, performance) that tune update frequency in the foreground and background.",
+          "Light, dark or system theme.",
+        ],
+      },
+      workflowNote: {
+        es: "Igual que en la versión web, cada feature se construyó con ODD: un documento vivo por ticket, specs citadas del ticket y verificación antes de cada PR.",
+        en: "As with the web version, each feature was built with ODD: one living document per ticket, specs quoted from the ticket and verification before every PR.",
+      },
+      gallery: [
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/welcome.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Pantalla de bienvenida: tu flota, siempre bajo control",
+            en: "Welcome screen: your fleet, always under control",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/login.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Pantalla de acceso con usuario o correo y contraseña",
+            en: "Sign-in screen with username or email and password",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/fleet-map.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Mapa de la flota en vivo con unidades, clientes y patios sobre OpenStreetMap",
+            en: "Live fleet map with units, customers and yards on OpenStreetMap",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/unit-detail.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Hoja de detalle de una unidad: placa, velocidad, ubicación, ignición, señal GPS y GSM, con historial, comandos y compartir",
+            en: "Unit detail sheet: plate, speed, location, ignition, GPS and GSM signal, with history, commands and share",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/trip-history.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Reproducción del recorrido de una unidad sobre el mapa con gráfica de velocidad",
+            en: "Trip playback for a unit on the map with a speed chart",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/trip-summary.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Resumen del recorrido: distancia, duración, velocidades, paradas y línea de tiempo de eventos",
+            en: "Trip summary: distance, duration, speeds, stops and event timeline",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/alerts.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Alertas filtradas por periodo y severidad: SOS, frenado brusco y exceso de velocidad",
+            en: "Alerts filtered by time range and severity: SOS, harsh braking and speeding",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/dashboard.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Dashboard con el estado GPS de la flota y eventos por severidad",
+            en: "Dashboard with the fleet's GPS status and events by severity",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/geofences.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Lista de geocercas con accesos a marcadores y rutas",
+            en: "Geofence list with access to markers and routes",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/settings.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Configuración: modos de consulta según batería, notificaciones y tema",
+            en: "Settings: battery-aware refresh modes, notifications and theme",
+          },
+        },
+        {
+          src: "/projects/fleet-monitoring/mobile/gallery/units-dark.webp",
+          width: 800,
+          height: 1740,
+          alt: {
+            es: "Lista de dispositivos GPS agrupados por región en tema oscuro",
+            en: "GPS device list grouped by region in dark theme",
+          },
+        },
+      ],
     },
   },
   {

@@ -18,10 +18,17 @@ const items = images.map((img) => ({
   height: img.height,
   alt: img.alt[lang],
 }));
+
+// Layout follows the images' own proportions: an all-portrait set (phone
+// screens) gets more columns and tall thumbnails; anything else keeps the
+// landscape 16:10 grid.
+const portrait = items.length > 0 && items.every((img) => img.height > img.width);
+const gridClass = portrait ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
+const thumbClass = portrait ? "aspect-[9/16] object-top" : "aspect-[16/10]";
 ---
 
 <div data-gallery>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list" aria-labelledby={labelledBy}>
+  <ul class={`grid gap-4 ${gridClass}`} role="list" aria-labelledby={labelledBy}>
     {
       items.map((img, i) => (
         <li>
@@ -38,7 +45,7 @@ const items = images.map((img) => ({
               height={img.height}
               loading="lazy"
               decoding="async"
-              class="aspect-[16/10] h-auto w-full object-cover transition-transform duration-(--dur-base) ease-out-expo motion-safe:group-hover:scale-[1.02]"
+              class={`${thumbClass} h-auto w-full object-cover transition-transform duration-(--dur-base) ease-out-expo motion-safe:group-hover:scale-[1.02]`}
             />
           </button>
         </li>
