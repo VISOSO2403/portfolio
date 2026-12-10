@@ -77,8 +77,8 @@ export const projects: Project[] = [
       en: "Fleet monitoring app — Web",
     },
     summary: {
-      es: "Dashboard de operaciones para el rastreo y monitoreo de flotas en tiempo real, enfocado en la seguridad logística.",
-      en: "Operations dashboard for real-time fleet tracking and monitoring, focused on logistics security.",
+      es: "Para una empresa mexicana de seguridad y logística con 20 años en el mercado. No fue una app desde cero: es la modernización de su plataforma de rastreo satelital y monitoreo de flotas, que llevaba más de 20 años sin una actualización integral. Hoy es un dashboard de operaciones en tiempo real para el equipo de monitoreo.",
+      en: "For a Mexican security and logistics company with 20 years in the market. It was not built from scratch: it is the modernization of their satellite tracking and fleet monitoring platform, which had gone more than 20 years without a full overhaul. Today it is a real-time operations dashboard for the monitoring team.",
     },
     role: {
       es: "Full-stack developer",
@@ -87,10 +87,12 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PHP", "REST API", "MySQL"],
     highlights: {
       es: [
+        "Modernización de un sistema legado de más de 20 años sin detener la operación.",
         "Frontend en Next.js y la API REST v1 en PHP que lo alimenta.",
         "Vistas de monitoreo en tiempo real para el equipo de operaciones.",
       ],
       en: [
+        "Modernized a legacy system over 20 years old without stopping operations.",
         "Next.js frontend and the PHP REST API v1 behind it.",
         "Real-time monitoring views for the operations team.",
       ],
@@ -111,8 +113,8 @@ export const projects: Project[] = [
     caseStudy: {
       slug: { es: "monitoreo-flotas-web", en: "fleet-monitoring-web" },
       intro: {
-        es: "Plataforma web para que el equipo de operaciones vea su flota en tiempo real, reconstruya recorridos, atienda alertas y genere reportes. Trabajé el frontend en Next.js y la API REST en PHP que lo alimenta.",
-        en: "Web platform for the operations team to see its fleet in real time, replay trips, handle alerts and generate reports. I built the Next.js frontend and the PHP REST API behind it.",
+        es: "La plataforma de rastreo de una empresa mexicana de seguridad y logística llevaba más de 20 años sin una actualización integral. La reconstruimos como una plataforma web para que el equipo de operaciones vea su flota en tiempo real, reconstruya recorridos, atienda alertas y genere reportes. Trabajé el frontend en Next.js y la API REST en PHP que lo alimenta.",
+        en: "The tracking platform of a Mexican security and logistics company had gone more than 20 years without a full overhaul. We rebuilt it as a web platform for the operations team to see its fleet in real time, replay trips, handle alerts and generate reports. I built the Next.js frontend and the PHP REST API behind it.",
       },
       decisions: {
         es: [
@@ -240,8 +242,8 @@ export const projects: Project[] = [
       en: "Fleet monitoring app — Mobile",
     },
     summary: {
-      es: "App de campo para el monitoreo de flotas en tiempo real, usada por el personal en operación.",
-      en: "Field app for real-time fleet monitoring, used by staff on the ground.",
+      es: "Parte de la misma modernización: la app móvil de la plataforma de rastreo de una empresa mexicana de seguridad y logística, que llevaba más de 20 años sin una actualización integral. Permite monitorear la flota en tiempo real desde el teléfono.",
+      en: "Part of the same modernization: the mobile app for the tracking platform of a Mexican security and logistics company, which had gone more than 20 years without a full overhaul. It lets users monitor the fleet in real time from their phone.",
     },
     role: {
       es: "Mobile developer",
