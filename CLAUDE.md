@@ -22,7 +22,7 @@ This is an **Astro 5** personal portfolio site deployed to Netlify (`https://vis
 
 ### Key patterns
 
-**Data lives in components, not files.** The `Experience` and `Projects` components hold their data arrays inline (no CMS or separate data files). The exception is `src/data/badges.ts`, which exports the tech stack badge list used on the homepage.
+**Data lives in components, not files.** The `Experience` and `Projects` components hold their data arrays inline (no CMS or separate data files). The exception is `src/data/badges.ts`, which exports the tech stack badge list used on the homepage. `src/data/projects.ts` is an intentional exception too: the Projects section's localized, typed project list lives there and is shared by the components under `src/components/projects/`.
 
 **Static content structure:**
 - `public/icons/` — SVG tech icons referenced by `badges.ts`

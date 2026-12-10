@@ -18,16 +18,29 @@ export const ui = {
     "hero.sub": "No la sigue.",
     "hero.body":
       "Conceptos antes que código. Patrones antes que frameworks. Aprendizaje real, no atajos. Eso construye software que dura.",
-    "hero.cta.primary": "Leé el manifiesto",
-    "hero.cta.secondary": "Contactame",
+    "hero.cta.primary": "Lee el manifiesto",
+    "hero.cta.secondary": "Contáctame",
 
     "projects.title": "Proyectos",
     "projects.subtitle":
       "Producción real, cursos curados y trabajo bajo NDA. Stack actual, decisiones explicadas.",
+    "projects.featured": "Destacados",
+    "projects.learning.title": "Aprendizaje y práctica",
+    "projects.learning.subtitle": "Proyectos de cursos y ejercicios para afianzar fundamentos.",
+    "projects.role": "Rol",
+    "projects.stack": "Stack",
+    "projects.highlights": "Puntos clave",
+    "projects.media.pending": "media en camino",
+    "projects.link.repo": "Código",
+    "projects.link.live": "Ver en vivo",
 
     "workflow.title": "AI Workflow",
     "workflow.subtitle":
-      "Cómo dirijo a la IA con criterio arquitectónico. Plan, arquitectura, dirección y validación.",
+      "Cómo dirijo a la IA con criterio arquitectónico: yo tomo las decisiones, la IA ejecuta bajo dirección y todo se verifica.",
+    "workflow.pipeline": "Etapas del flujo de trabajo",
+    "workflow.artifact": "artefacto",
+    "workflow.principles.title": "Principios",
+    "workflow.toolbox.title": "Herramientas",
 
     "contact.title": "Contacto",
     "contact.cv.label": "Descargar CV (ES)",
@@ -49,10 +62,23 @@ export const ui = {
     "projects.title": "Projects",
     "projects.subtitle":
       "Real production work, curated coursework, and NDA pieces. Current stack, decisions explained.",
+    "projects.featured": "Featured",
+    "projects.learning.title": "Learning & Practice",
+    "projects.learning.subtitle": "Course projects and exercises to sharpen the fundamentals.",
+    "projects.role": "Role",
+    "projects.stack": "Stack",
+    "projects.highlights": "Highlights",
+    "projects.media.pending": "media coming soon",
+    "projects.link.repo": "Code",
+    "projects.link.live": "Live",
 
     "workflow.title": "AI Workflow",
     "workflow.subtitle":
-      "How I lead AI with architectural judgment. Plan, architect, direct, validate.",
+      "How I lead AI with architectural judgment: I own the decisions, the AI executes under direction, and everything gets verified.",
+    "workflow.pipeline": "Workflow stages",
+    "workflow.artifact": "artifact",
+    "workflow.principles.title": "Principles",
+    "workflow.toolbox.title": "Toolbox",
 
     "contact.title": "Contact",
     "contact.cv.label": "Download CV (Spanish)",

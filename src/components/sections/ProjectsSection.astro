@@ -1,0 +1,56 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { featuredProjects, learningProjects } from "../../data/projects";
+import RevealOnView from "../ui/RevealOnView.astro";
+import FeaturedProjectCard from "../projects/FeaturedProjectCard.astro";
+import LearningProjectCard from "../projects/LearningProjectCard.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section
+  id="proyectos"
+  aria-labelledby="proyectos-title"
+  class="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-(--space-section-y) lg:py-(--space-section-y-lg)"
+>
+  <RevealOnView as="header" class="max-w-2xl">
+    <h2 id="proyectos-title" class="font-display text-3xl tracking-tight leading-tight text-fg md:text-4xl">
+      {t("projects.title")}
+    </h2>
+    <p class="mt-4 leading-body text-fg-muted">{t("projects.subtitle")}</p>
+  </RevealOnView>
+
+  <ul class="mt-16 flex flex-col gap-10 lg:gap-16" role="list" aria-label={t("projects.featured")}>
+    {
+      featuredProjects.map((project, i) => (
+        <RevealOnView as="li">
+          <FeaturedProjectCard project={project} lang={lang} reversed={i % 2 === 1} />
+        </RevealOnView>
+      ))
+    }
+  </ul>
+
+  {
+    learningProjects.length > 0 && (
+      <div class="mt-24">
+        <RevealOnView as="header" class="max-w-2xl">
+          <h3 class="font-display text-xl tracking-tight text-fg">{t("projects.learning.title")}</h3>
+          <p class="mt-2 text-sm leading-body text-fg-muted">{t("projects.learning.subtitle")}</p>
+        </RevealOnView>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          {learningProjects.map((project) => (
+            <RevealOnView as="li">
+              <LearningProjectCard project={project} lang={lang} />
+            </RevealOnView>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>

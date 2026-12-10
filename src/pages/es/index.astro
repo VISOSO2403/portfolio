@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectsSection from "../../components/sections/ProjectsSection.astro";
+import WorkflowSection from "../../components/sections/WorkflowSection.astro";
 import { useTranslations } from "../../i18n/utils";
 
 const t = useTranslations("es");
@@ -12,4 +14,7 @@ const t = useTranslations("es");
     </h1>
     <p class="mt-4 font-display text-xl text-fg-muted">{t("hero.sub")}</p>
   </section>
+
+  <ProjectsSection lang="es" />
+  <WorkflowSection lang="es" />
 </BaseLayout>

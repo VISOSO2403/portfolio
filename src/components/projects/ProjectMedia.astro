@@ -1,0 +1,76 @@
+---
+import type { ProjectMedia } from "../../data/projects";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+  media: ProjectMedia;
+  lang: Locale;
+  class?: string;
+}
+
+const { media, lang, class: className = "" } = Astro.props;
+const t = useTranslations(lang);
+const alt = media.alt[lang];
+const videoType = media.video?.endsWith(".webm") ? "video/webm" : "video/mp4";
+---
+
+<div
+  class={`relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface ${className}`}
+>
+  {
+    media.video ? (
+      <video
+        data-project-video
+        class="h-full w-full object-cover"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={media.poster ?? media.image}
+        aria-label={alt}
+      >
+        <source src={media.video} type={videoType} />
+      </video>
+    ) : media.image ? (
+      <img
+        src={media.image}
+        alt={alt}
+        width={media.width}
+        height={media.height}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center" role="img" aria-label={alt}>
+        <span class="font-mono text-xs tracking-mono text-fg-muted/70">
+          {`// ${t("projects.media.pending")}`}
+        </span>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  // Autoplay project clips only while visible and when motion is allowed.
+  const videos = document.querySelectorAll<HTMLVideoElement>("[data-project-video]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (videos.length > 0 && !reduced.matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    videos.forEach((v) => io.observe(v));
+  }
+</script>

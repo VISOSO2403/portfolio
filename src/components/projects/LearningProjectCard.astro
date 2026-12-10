@@ -1,0 +1,45 @@
+---
+import type { Project } from "../../data/projects";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import ProjectMedia from "./ProjectMedia.astro";
+import StackTags from "./StackTags.astro";
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const titleId = `project-${project.id}-title`;
+const link = project.links?.live ?? project.links?.repo;
+---
+
+<article
+  aria-labelledby={titleId}
+  class="flex h-full flex-col gap-4 rounded-lg bg-bg p-4 shadow-card transition-shadow duration-(--dur-base) ease-out-expo hover:shadow-card-hover focus-within:shadow-card-hover"
+>
+  <ProjectMedia media={project.media} lang={lang} />
+
+  <div class="flex flex-1 flex-col gap-3">
+    <div class="flex items-start justify-between gap-3">
+      <h4 id={titleId} class="font-display text-base tracking-tight text-fg">
+        {
+          link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+              {project.title[lang]}
+            </a>
+          ) : (
+            project.title[lang]
+          )
+        }
+      </h4>
+      <span class="shrink-0 font-mono text-xs tracking-mono text-fg-muted">{project.status[lang]}</span>
+    </div>
+    <p class="text-sm leading-body text-fg-muted">{project.summary[lang]}</p>
+    <div class="mt-auto pt-1">
+      <StackTags items={project.stack} label={t("projects.stack")} />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+---
+import type { WorkflowPrinciple } from "../../data/workflow";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  principle: WorkflowPrinciple;
+  lang: Locale;
+}
+
+const { principle, lang } = Astro.props;
+---
+
+<div class="flex flex-col gap-1 border-t border-border pt-4 sm:flex-row sm:items-baseline sm:gap-6">
+  <dt class="shrink-0 font-mono text-sm tracking-mono text-fg sm:w-64">{principle.label[lang]}</dt>
+  <dd class="text-sm leading-body text-fg-muted">{principle.description[lang]}</dd>
+</div>

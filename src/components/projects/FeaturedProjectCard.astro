@@ -1,0 +1,78 @@
+---
+import type { Project } from "../../data/projects";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import ProjectMedia from "./ProjectMedia.astro";
+import StackTags from "./StackTags.astro";
+
+interface Props {
+  project: Project;
+  lang: Locale;
+  /** Puts media on the right on large screens, for alternating rows. */
+  reversed?: boolean;
+}
+
+const { project, lang, reversed = false } = Astro.props;
+const t = useTranslations(lang);
+const titleId = `project-${project.id}-title`;
+---
+
+<article
+  aria-labelledby={titleId}
+  class="group grid gap-8 rounded-xl bg-bg p-4 shadow-card transition-shadow duration-(--dur-base) ease-out-expo hover:shadow-card-hover focus-within:shadow-card-hover sm:p-6 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-8"
+>
+  <ProjectMedia media={project.media} lang={lang} class={reversed ? "lg:order-last" : ""} />
+
+  <div class="flex flex-col gap-5">
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs tracking-mono text-fg-muted">
+      <span class="inline-flex items-center gap-1.5 rounded-sm border border-border px-2 py-0.5 text-fg">
+        <span class="h-1.5 w-1.5 rounded-full bg-fg" aria-hidden="true"></span>
+        {project.status[lang]}
+      </span>
+      {project.note && <span class="rounded-sm border border-border px-2 py-0.5">{project.note[lang]}</span>}
+    </div>
+
+    <div>
+      <h3 id={titleId} class="font-display text-2xl tracking-tight leading-tight text-fg">
+        {project.title[lang]}
+      </h3>
+      <p class="mt-2 font-mono text-sm text-fg-muted">
+        <span class="sr-only">{t("projects.role")}: </span>{project.role[lang]}
+      </p>
+    </div>
+
+    <p class="leading-body text-fg-muted">{project.summary[lang]}</p>
+
+    {
+      project.highlights[lang].length > 0 && (
+        <ul class="flex flex-col gap-2 text-sm leading-body text-fg-muted" aria-label={t("projects.highlights")}>
+          {project.highlights[lang].map((item) => (
+            <li class="flex gap-3">
+              <span class="mt-[0.7em] h-px w-3 shrink-0 bg-gray-600" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <StackTags items={project.stack} label={t("projects.stack")} />
+
+    {
+      (project.links?.repo || project.links?.live) && (
+        <div class="flex gap-4 font-mono text-sm">
+          {project.links?.repo && (
+            <a href={project.links.repo} target="_blank" rel="noopener noreferrer" class="text-fg-muted underline-offset-4 transition-colors duration-(--dur-fast) hover:text-fg hover:underline">
+              {t("projects.link.repo")}
+            </a>
+          )}
+          {project.links?.live && (
+            <a href={project.links.live} target="_blank" rel="noopener noreferrer" class="text-fg-muted underline-offset-4 transition-colors duration-(--dur-fast) hover:text-fg hover:underline">
+              {t("projects.link.live")}
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>

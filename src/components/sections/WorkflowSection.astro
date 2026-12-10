@@ -1,0 +1,55 @@
+---
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { workflowPrinciples, workflowSteps, workflowToolbox } from "../../data/workflow";
+import RevealOnView from "../ui/RevealOnView.astro";
+import WorkflowStep from "../workflow/WorkflowStep.astro";
+import PrincipleItem from "../workflow/PrincipleItem.astro";
+import StackTags from "../projects/StackTags.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section
+  id="ai-workflow"
+  aria-labelledby="ai-workflow-title"
+  class="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-(--space-section-y) lg:py-(--space-section-y-lg)"
+>
+  <RevealOnView as="header" class="max-w-2xl">
+    <h2 id="ai-workflow-title" class="font-display text-3xl tracking-tight leading-tight text-fg md:text-4xl">
+      {t("workflow.title")}
+    </h2>
+    <p class="mt-4 leading-body text-fg-muted">{t("workflow.subtitle")}</p>
+  </RevealOnView>
+
+  <ol class="mt-16 grid gap-8 lg:grid-cols-5 lg:gap-6" aria-label={t("workflow.pipeline")}>
+    {
+      workflowSteps.map((step) => (
+        <RevealOnView as="li">
+          <WorkflowStep step={step} lang={lang} />
+        </RevealOnView>
+      ))
+    }
+  </ol>
+
+  <div class="mt-24 grid gap-16 lg:grid-cols-3 lg:gap-12">
+    <RevealOnView class="lg:col-span-2">
+      <h3 class="font-display text-xl tracking-tight text-fg">{t("workflow.principles.title")}</h3>
+      <dl class="mt-6 flex flex-col gap-4">
+        {workflowPrinciples.map((principle) => <PrincipleItem principle={principle} lang={lang} />)}
+      </dl>
+    </RevealOnView>
+
+    <RevealOnView>
+      <h3 class="font-display text-xl tracking-tight text-fg">{t("workflow.toolbox.title")}</h3>
+      <div class="mt-6 border-t border-border pt-4">
+        <StackTags items={workflowToolbox} label={t("workflow.toolbox.title")} />
+      </div>
+    </RevealOnView>
+  </div>
+</section>

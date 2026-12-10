@@ -1,0 +1,26 @@
+---
+import type { WorkflowStep } from "../../data/workflow";
+import type { Locale } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+  step: WorkflowStep;
+  lang: Locale;
+}
+
+const { step, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!-- Vertical rail on mobile (left border), horizontal rail on desktop (top border). -->
+<article
+  class="flex h-full flex-col gap-2 border-l border-border py-1 pl-5 transition-colors duration-(--dur-base) ease-out-expo hover:border-fg-muted lg:border-l-0 lg:border-t lg:py-0 lg:pl-0 lg:pt-5"
+>
+  <span class="font-mono text-xs tracking-mono text-fg-muted" aria-hidden="true">{step.index}</span>
+  <h3 class="font-display text-lg tracking-tight text-fg">{step.name[lang]}</h3>
+  <p class="text-sm leading-body text-fg-muted">{step.description[lang]}</p>
+  <p class="mt-auto pt-2 font-mono text-xs tracking-mono text-fg-muted">
+    <span class="text-fg">{t("workflow.artifact")}:</span>
+    {step.artifact[lang]}
+  </p>
+</article>
