@@ -1,7 +1,14 @@
 ---
 import { getLangFromUrl, localizedPath } from "../../i18n/utils";
 import { locales } from "../../i18n/ui";
+import type { LocalePaths } from "../../lib/seo";
 
+interface Props {
+  /** Explicit target per locale, for pages whose slug differs between locales. */
+  alternates?: LocalePaths;
+}
+
+const { alternates } = Astro.props;
 const currentLang = getLangFromUrl(Astro.url);
 ---
 
@@ -13,7 +20,7 @@ const currentLang = getLangFromUrl(Astro.url);
         <>
           {i > 0 && <span class="text-gray-700" aria-hidden="true">/</span>}
           <a
-            href={localizedPath(Astro.url, loc)}
+            href={alternates?.[loc] ?? localizedPath(Astro.url, loc)}
             class={`px-1 py-0.5 transition-colors duration-200 ${
               active
                 ? "text-fg"

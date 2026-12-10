@@ -1,5 +1,5 @@
 ---
-import type { Project } from "../../data/projects";
+import { caseStudyPath, type Project } from "../../data/projects";
 import type { Locale } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
 import ProjectMedia from "./ProjectMedia.astro";
@@ -15,6 +15,7 @@ interface Props {
 const { project, lang, reversed = false } = Astro.props;
 const t = useTranslations(lang);
 const titleId = `project-${project.id}-title`;
+const caseHref = caseStudyPath(project, lang);
 ---
 
 <article
@@ -59,8 +60,14 @@ const titleId = `project-${project.id}-title`;
     <StackTags items={project.stack} label={t("projects.stack")} />
 
     {
-      (project.links?.repo || project.links?.live) && (
-        <div class="flex gap-4 font-mono text-sm">
+      (caseHref || project.links?.repo || project.links?.live) && (
+        <div class="flex flex-wrap gap-4 font-mono text-sm">
+          {caseHref && (
+            <a href={caseHref} class="text-fg underline underline-offset-4 transition-colors duration-(--dur-fast) hover:text-white">
+              {t("projects.link.caseStudy")}
+              <span class="sr-only">: {project.title[lang]}</span>
+            </a>
+          )}
           {project.links?.repo && (
             <a href={project.links.repo} target="_blank" rel="noopener noreferrer" class="text-fg-muted underline-offset-4 transition-colors duration-(--dur-fast) hover:text-fg hover:underline">
               {t("projects.link.repo")}

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CaseStudyPage from "../../../components/case-study/CaseStudyPage.astro";
+import { caseStudyPath, caseStudyProjects, type ProjectWithCaseStudy } from "../../../data/projects";
+import { useTranslations } from "../../../i18n/utils";
+
+export function getStaticPaths() {
+  return caseStudyProjects.map((project) => ({
+    params: { slug: project.caseStudy.slug.en },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectWithCaseStudy;
+}
+
+const { project } = Astro.props;
+const t = useTranslations("en");
+const alternates = { en: caseStudyPath(project, "en"), es: caseStudyPath(project, "es") };
+---
+
+<BaseLayout
+  title={`${project.title.en} · ${t("caseStudy.label")} · catscript`}
+  description={project.caseStudy.intro.en}
+  alternates={alternates}
+>
+  <CaseStudyPage project={project} lang="en" />
+</BaseLayout>

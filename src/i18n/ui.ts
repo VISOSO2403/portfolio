@@ -33,6 +33,19 @@ export const ui = {
     "projects.media.pending": "media en camino",
     "projects.link.repo": "Código",
     "projects.link.live": "Ver en vivo",
+    "projects.link.caseStudy": "Ver caso",
+
+    "caseStudy.back": "Volver a proyectos",
+    "caseStudy.label": "Caso de estudio",
+    "caseStudy.gallery": "Galería",
+    "caseStudy.decisions": "Decisiones técnicas",
+    "caseStudy.workflow": "Cómo se construyó",
+    "caseStudy.workflow.link": "Ver el flujo de trabajo",
+    "caseStudy.lightbox.label": "Visor de imágenes",
+    "caseStudy.lightbox.open": "Ampliar imagen",
+    "caseStudy.lightbox.close": "Cerrar visor",
+    "caseStudy.lightbox.prev": "Imagen anterior",
+    "caseStudy.lightbox.next": "Imagen siguiente",
 
     "workflow.title": "AI Workflow",
     "workflow.subtitle":
@@ -73,6 +86,19 @@ export const ui = {
     "projects.media.pending": "media coming soon",
     "projects.link.repo": "Code",
     "projects.link.live": "Live",
+    "projects.link.caseStudy": "View case study",
+
+    "caseStudy.back": "Back to projects",
+    "caseStudy.label": "Case study",
+    "caseStudy.gallery": "Gallery",
+    "caseStudy.decisions": "Technical decisions",
+    "caseStudy.workflow": "How it was built",
+    "caseStudy.workflow.link": "See the workflow",
+    "caseStudy.lightbox.label": "Image viewer",
+    "caseStudy.lightbox.open": "Enlarge image",
+    "caseStudy.lightbox.close": "Close viewer",
+    "caseStudy.lightbox.prev": "Previous image",
+    "caseStudy.lightbox.next": "Next image",
 
     "workflow.title": "AI Workflow",
     "workflow.subtitle":

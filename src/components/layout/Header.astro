@@ -1,14 +1,20 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import LangSwitcher from "./LangSwitcher.astro";
+import type { LocalePaths } from "../../lib/seo";
 
+interface Props {
+  alternates?: LocalePaths;
+}
+
+const { alternates } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const nav = [
-  { href: "#proyectos", label: t("nav.projects") },
-  { href: "#ai-workflow", label: t("nav.workflow") },
-  { href: "#contacto", label: t("nav.contact") },
+  { href: `/${lang}/#proyectos`, label: t("nav.projects") },
+  { href: `/${lang}/#ai-workflow`, label: t("nav.workflow") },
+  { href: `/${lang}/#contacto`, label: t("nav.contact") },
 ];
 ---
 
@@ -39,7 +45,7 @@ const nav = [
           ))
         }
       </ul>
-      <LangSwitcher />
+      <LangSwitcher alternates={alternates} />
     </nav>
 
     <!-- Mobile nav -->
@@ -84,7 +90,7 @@ const nav = [
           }
         </ul>
         <div class="mt-4 border-t border-border pt-3">
-          <LangSwitcher />
+          <LangSwitcher alternates={alternates} />
         </div>
       </div>
     </details>
