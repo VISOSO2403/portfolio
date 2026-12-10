@@ -37,6 +37,8 @@ export const ui = {
     "workflow.title": "AI Workflow",
     "workflow.subtitle":
       "Cómo dirijo a la IA con criterio arquitectónico: yo tomo las decisiones, la IA ejecuta bajo dirección y todo se verifica.",
+    "workflow.odd":
+      "Organic Driven Development (ODD): un documento vivo por ticket en lugar de una cadena de fases.",
     "workflow.pipeline": "Etapas del flujo de trabajo",
     "workflow.artifact": "artefacto",
     "workflow.principles.title": "Principios",
@@ -75,6 +77,8 @@ export const ui = {
     "workflow.title": "AI Workflow",
     "workflow.subtitle":
       "How I lead AI with architectural judgment: I own the decisions, the AI executes under direction, and everything gets verified.",
+    "workflow.odd":
+      "Organic Driven Development (ODD): one living document per ticket instead of a chain of phases.",
     "workflow.pipeline": "Workflow stages",
     "workflow.artifact": "artifact",
     "workflow.principles.title": "Principles",
